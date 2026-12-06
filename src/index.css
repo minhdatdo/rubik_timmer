@@ -40,6 +40,12 @@
   -webkit-touch-callout: none;
 }
 
+.stackmat-scrollable {
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
 .stackmat-safe-area {
   padding-top: max(0.5rem, env(safe-area-inset-top));
   padding-right: max(0.75rem, env(safe-area-inset-right));

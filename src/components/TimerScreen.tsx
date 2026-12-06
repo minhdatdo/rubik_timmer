@@ -2,7 +2,7 @@ import type { RefCallback } from 'react';
 import { formatTimerMs, type TimerPhase, type TimerState } from '../engine/timerEngine';
 import type { HandPadPointerHandlers, TouchDebugInfo } from '../hooks/useStackmatTimer';
 import { HandPad } from './HandPad';
-import { ResultBanner } from './ResultBanner';
+import { ResultBanner, type SolveSaveStatus } from './ResultBanner';
 import { ScramblePreview } from './ScramblePreview';
 import { StatusLeds } from './StatusLeds';
 
@@ -14,12 +14,14 @@ export interface TimerScreenProps {
   isMuted: boolean;
   touchHint?: string | null;
   touchDebug?: TouchDebugInfo | null;
+  saveStatus?: SolveSaveStatus;
   leftPadHandlers: HandPadPointerHandlers;
   rightPadHandlers: HandPadPointerHandlers;
   onNextSolve: () => void;
   onRefreshScramble: () => void;
   onToggleMute: () => void;
   onBackHome: () => void;
+  onOpenAchievements: () => void;
 }
 
 function getPhaseBadge(phase: TimerPhase): { text: string; className: string } {
@@ -65,12 +67,14 @@ export function TimerScreen({
   isMuted,
   touchHint,
   touchDebug,
+  saveStatus = 'idle',
   leftPadHandlers,
   rightPadHandlers,
   onNextSolve,
   onRefreshScramble,
   onToggleMute,
   onBackHome,
+  onOpenAchievements,
 }: TimerScreenProps) {
   const { phase, leftActive, rightActive, holdProgress, elapsedMs, lastSolve } = timerState;
   const isRunning = phase === 'RUNNING';
@@ -116,7 +120,29 @@ export function TimerScreen({
             >
               <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
             </svg>
-            Trang chủ
+            <span className="hidden sm:inline">Trang chủ</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenAchievements}
+            data-testid="timer-achievements-button"
+            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[11px] border border-[#E5DDD0] bg-white px-2.5 text-xs font-semibold text-[#334155] shadow-[0_1px_2px_rgba(30,41,59,0.04)] transition hover:border-[#7DD3FC] hover:text-[#0284C7] sm:h-9 sm:px-3"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </svg>
+            <span className="hidden md:inline">Thành tích</span>
           </button>
 
           <button
@@ -160,7 +186,7 @@ export function TimerScreen({
                 <path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
               </svg>
             )}
-            {isMuted ? 'Tắt tiếng' : 'Âm thanh'}
+            <span className="hidden lg:inline">{isMuted ? 'Tắt tiếng' : 'Âm thanh'}</span>
           </button>
         </div>
 
@@ -250,7 +276,11 @@ export function TimerScreen({
 
             {isStopped && lastSolve && (
               <div className="flex w-full justify-center [@media(max-height:539px)]:[&_[data-testid=result-banner]]:mt-1.5 [@media(max-height:539px)]:[&_[data-testid=result-banner]]:px-3 [@media(max-height:539px)]:[&_[data-testid=result-banner]]:py-1.5 [@media(max-height:539px)]:[&_[data-testid=result-banner]_button]:py-1 [@media(max-height:539px)]:[&_[data-testid=result-banner]_button]:text-xs [@media(max-height:539px)]:[&_[data-testid=result-banner]_p]:mt-0.5 [@media(max-height:539px)]:[&_[data-testid=result-banner]_p]:text-xs [@media(max-height:539px)]:[&_[data-testid=result-banner]>div]:mt-1.5">
-                <ResultBanner lastSolve={lastSolve} onNextSolve={onNextSolve} />
+                <ResultBanner
+                  lastSolve={lastSolve}
+                  onNextSolve={onNextSolve}
+                  saveStatus={saveStatus}
+                />
               </div>
             )}
           </div>

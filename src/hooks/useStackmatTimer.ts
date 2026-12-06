@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent, RefCallback } from 'react';
-import {
-  createInitialTimerState,
-  stepTimer,
-  type TimerEffect,
-  type TimerInput,
-  type TimerPhase,
-  type TimerState,
+import type {
+  SolveResult,
+  TimerEffect,
+  TimerInput,
+  TimerPhase,
+  TimerState,
 } from '../engine/timerEngine';
+import { createInitialTimerState, stepTimer } from '../engine/timerEngine';
 import {
   applyTouchEvent,
   clearGraceTimersOnPhaseChange,
@@ -119,6 +119,7 @@ export interface HandPadPointerHandlers {
 export interface UseStackmatTimerOptions {
   enabled: boolean;
   isPortrait: boolean;
+  onSolveComplete?: (solve: SolveResult) => void;
 }
 
 export interface TouchDebugInfo {
@@ -155,6 +156,7 @@ export interface UseStackmatTimerResult {
 export function useStackmatTimer({
   enabled,
   isPortrait,
+  onSolveComplete,
 }: UseStackmatTimerOptions): UseStackmatTimerResult {
   const [timerState, setTimerState] = useState<TimerState>(createInitialTimerState);
   const [scramble, setScramble] = useState<string>('');
@@ -191,6 +193,8 @@ export function useStackmatTimer({
   const lastTouchesLengthRef = useRef<number>(0);
 
   const timerStateRef = useRef<TimerState>(timerState);
+  const onSolveCompleteRef = useRef(onSolveComplete);
+  onSolveCompleteRef.current = onSolveComplete;
   const scrambleRef = useRef<string>(scramble);
   const scrambleRequestIdRef = useRef<number>(0);
   const mountedRef = useRef<boolean>(true);
@@ -401,6 +405,13 @@ export function useStackmatTimer({
           updateTouchDebug();
         }
         setTimerState(nextState);
+        if (prevState.phase === 'RUNNING' && nextState.phase === 'STOPPED' && nextState.lastSolve) {
+          onSolveCompleteRef.current?.({
+            timeMs: nextState.lastSolve.timeMs,
+            scramble: nextState.lastSolve.scramble,
+            completedAt: Date.now(),
+          });
+        }
       }
 
       if (effects.length > 0) {
