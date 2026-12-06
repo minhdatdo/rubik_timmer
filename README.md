@@ -1,4 +1,4 @@
-![Bộ Đếm Rubik Stackmat](docs/preview.png)
+![Bộ Đếm Rubik Stackmat](docs/preview1.png)
 
 # Bộ Đếm Rubik Stackmat
 
