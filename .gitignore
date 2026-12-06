@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Production build & TypeScript incremental cache
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Environment variables (keep .env.example tracked)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Firebase local cache, project binding & debug logs
+.firebase/
+.firebaserc
+firebase-debug.log
+firebase-debug.*.log
+ui-debug.log
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #FAF6F0;
+    color: #1E293B;
+    font-family: var(--font-sans);
+    touch-action: none;
+    overscroll-behavior: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+.stackmat-cream-canvas {
+  background-color: #FAF6F0;
+  background-image: radial-gradient(
+    ellipse 70% 50% at 50% 0%,
+    rgba(56, 189, 248, 0.12),
+    transparent 65%
+  );
+}
+
+.stackmat-touch-lock {
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.stackmat-safe-area {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+}
+
+.timer-digits {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+@keyframes rotate-hint-nudge {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  45%,
+  65% {
+    transform: rotate(-18deg);
+  }
+}
+
+.animate-rotate-hint {
+  animation: rotate-hint-nudge 2.4s ease-in-out infinite;
+}
